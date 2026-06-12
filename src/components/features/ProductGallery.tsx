@@ -22,8 +22,8 @@ export function ProductGallery({ images, title, isPoster = false }: ProductGalle
   const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
   const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["35deg", "-35deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-35deg", "35deg"]);
   const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["100%", "0%"]);
   const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["100%", "0%"]);
 
@@ -103,7 +103,7 @@ export function ProductGallery({ images, title, isPoster = false }: ProductGalle
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             className="w-full h-full object-cover relative z-0"
-            style={shouldApplyTilt ? { transform: "translateZ(40px) scale(1.05)" } : {}}
+            style={shouldApplyTilt ? { transform: "translateZ(80px) scale(1.1)" } : {}}
           />
         </AnimatePresence>
 

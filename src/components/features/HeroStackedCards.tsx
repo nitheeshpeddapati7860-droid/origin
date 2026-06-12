@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CometCard } from "@/components/ui/comet-card";
 
 export function HeroStackedCards({ products }: { products: any[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const router = useRouter();
 
   if (!products || products.length === 0) return null;
 
@@ -80,6 +82,8 @@ export function HeroStackedCards({ products }: { products: any[] }) {
                 if (!isFront) {
                   if (variant === "right") handleNext();
                   if (variant === "left") handlePrev();
+                } else {
+                  router.push(`/products/${product.handle}`);
                 }
               }}
               style={{
@@ -89,10 +93,6 @@ export function HeroStackedCards({ products }: { products: any[] }) {
             >
               <CometCard className={`w-full h-full ${!isFront ? 'pointer-events-none' : ''}`}>
                 <div className={`relative h-full border border-[#f4f1ea]/15 rounded-2xl bg-[#121212] flex flex-col overflow-hidden shadow-2xl`}>
-                  
-                  {isFront && (
-                    <Link href={`/products/${product.handle}`} className="absolute inset-0 z-20" aria-label={`View ${product.title}`} />
-                  )}
 
                   <div className="absolute inset-0 bg-[#b026ff]/10 blur-[40px] opacity-0 transition-opacity duration-700" />
                   
