@@ -1,19 +1,27 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { CometCard } from "@/components/ui/comet-card";
 
 export function HeroStackedCards({ products }: { products: any[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const router = useRouter();
+  const [displayProducts, setDisplayProducts] = useState<any[]>([]);
+  const [mounted, setMounted] = useState(false);
 
-  if (!products || products.length === 0) return null;
+  useEffect(() => {
+    if (products && products.length > 0) {
+      // Shuffle the array randomly and take 3
+      const shuffled = [...products].sort(() => 0.5 - Math.random());
+      setDisplayProducts(shuffled.slice(0, 3));
+    }
+    setMounted(true);
+  }, [products]);
 
-  // We ensure exactly 3 products for the symmetrical layout if possible
-  const displayProducts = products.slice(0, 3);
+  if (!mounted || displayProducts.length === 0) {
+    return <div className="relative w-full max-w-2xl mx-auto h-[500px] md:h-[600px] flex items-center justify-center perspective-[1200px]" />;
+  }
 
   const getVariant = (index: number) => {
     if (index === activeIndex) return "front";
@@ -82,8 +90,6 @@ export function HeroStackedCards({ products }: { products: any[] }) {
                 if (!isFront) {
                   if (variant === "right") handleNext();
                   if (variant === "left") handlePrev();
-                } else {
-                  router.push(`/products/${product.handle}`);
                 }
               }}
               style={{
@@ -93,6 +99,10 @@ export function HeroStackedCards({ products }: { products: any[] }) {
             >
               <CometCard className={`w-full h-full ${!isFront ? 'pointer-events-none' : ''}`}>
                 <div className={`relative h-full border border-[#f4f1ea]/15 rounded-2xl bg-[#121212] flex flex-col overflow-hidden shadow-2xl`}>
+                  
+                  {isFront && (
+                    <Link href={`/products/${product.handle}`} className="absolute inset-0 z-20" aria-label={`View ${product.title}`} />
+                  )}
 
                   <div className="absolute inset-0 bg-[#b026ff]/10 blur-[40px] opacity-0 transition-opacity duration-700" />
                   

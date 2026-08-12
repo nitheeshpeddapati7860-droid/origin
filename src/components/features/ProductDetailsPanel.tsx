@@ -5,7 +5,6 @@ import { Product } from "@/lib/shopify/mockData";
 import { generateProductStory, StoryResult } from "@/app/actions/generateStory";
 import { Sparkles } from "lucide-react";
 import { ClientAddToCartButton } from "@/components/features/ClientAddToCartButton";
-import { RoomPreview } from "@/components/features/RoomPreview";
 import { ProductStory } from "@/components/features/ProductStory";
 
 export function ProductDetailsPanel({ product }: { product: Product }) {
@@ -97,11 +96,6 @@ export function ProductDetailsPanel({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* Room Preview */}
-      <div className="py-12 border-t border-[#f4f1ea]/10">
-        <h2 className="font-[family-name:var(--font-space-grotesk)] text-2xl uppercase tracking-tighter mb-8">Room Preview</h2>
-        <RoomPreview productImage={product.featuredImage} />
-      </div>
 
       {/* Story Behind Design */}
       <div className="py-12 border-t border-[#f4f1ea]/10">

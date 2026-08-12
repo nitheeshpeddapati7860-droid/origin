@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroStackedCards } from "@/components/features/HeroStackedCards";
 import { Waitlist } from "@/components/features/Waitlist";
 import InteractiveSelector from "@/components/ui/interactive-selector";
-import { getProducts } from "@/lib/shopify";
+import { getProducts, getCollections } from "@/lib/shopify";
 import { ArrowRight } from "lucide-react";
 import { HandWrittenTitle } from "@/components/ui/hand-writing-text";
 
@@ -13,6 +13,7 @@ import { AiHeroBackground } from "@/components/ui/ai-hero-background";
 
 export default async function Home() {
   const products = await getProducts();
+  const collections = await getCollections();
 
   return (
     <main className="min-h-screen bg-[#121212] overflow-x-hidden">
@@ -29,6 +30,27 @@ export default async function Home() {
 
         {/* Stacked Hero Carousel (Top 3 Products) */}
         {products.length > 0 && <HeroStackedCards products={products} />}
+      </section>
+
+      {/* Collections Section */}
+      <section className="py-32 px-6 relative z-10">
+        <div className="max-w-4xl mx-auto space-y-12">
+          <div className="flex justify-between items-end border-b border-[#f4f1ea]/20 pb-6">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl tracking-tighter uppercase">The Archives</h2>
+            <Link href="/archive" className="text-xs uppercase tracking-widest text-[#b5a642] hover:text-[#fffff0] transition-colors">View All</Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left mt-8">
+            {collections.map((collection: any, idx: number) => (
+              <Link key={collection.id} href={`/collections/${collection.handle}`} className="group block border-t border-[#f4f1ea]/10 pt-6 hover:border-[#b5a642] transition-colors">
+                <h3 className="text-xl font-[family-name:var(--font-space-grotesk)] uppercase mb-2 text-[#f4f1ea] group-hover:text-[#b5a642] transition-colors">
+                  0{idx + 1} / {collection.title}
+                </h3>
+                <p className="text-[#f4f1ea]/40 text-xs uppercase tracking-widest group-hover:text-[#f4f1ea]/80 transition-colors">Explore Collection &rarr;</p>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Brand Manifesto */}

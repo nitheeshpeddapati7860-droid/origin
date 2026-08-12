@@ -72,6 +72,10 @@ const getProductsQuery = `
               }
             }
           }
+          options(first: 10) {
+            name
+            values
+          }
         }
       }
     }
@@ -112,6 +116,9 @@ export async function getProducts(): Promise<any[]> {
         };
       }
 
+      const sizeOption = node.options?.find((opt: any) => opt.name.toLowerCase() === "size");
+      const realSize = sizeOption && sizeOption.values.length > 0 ? sizeOption.values[0] : "Standard Utility Size";
+
       return {
         id: node.id,
         variantId: variantId,
@@ -124,7 +131,7 @@ export async function getProducts(): Promise<any[]> {
         collectionHandles: collectionHandles,
         productNumber: `Archive Object No. 00${index + 1}`,
         materials: "Heavyweight Cotton Canvas",
-        size: "Standard Utility Size",
+        size: realSize,
         careInstructions: "Spot clean only. Do not machine wash to preserve canvas texture.",
         shippingInformation: "Ships via Qikink standard fulfillment.",
         story: customStory
@@ -145,6 +152,9 @@ const getCollectionsQuery = `
           id
           handle
           title
+          image {
+            url
+          }
         }
       }
     }
@@ -163,6 +173,7 @@ export async function getCollections() {
       id: node.id,
       handle: node.handle,
       title: node.title,
+      image: node.image?.url || "/placeholder-collection.jpg",
     }));
   } catch (error) {
     console.error("Failed to fetch collections from Shopify:", error);
