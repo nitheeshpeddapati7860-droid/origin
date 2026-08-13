@@ -26,7 +26,29 @@ export function Navbar() {
 
   return (
     <>
-      <nav className="fixed w-full z-50 mix-blend-difference text-[#fffff0] px-6 py-4 flex justify-between items-center">
+      {/* Scrolling Announcement Bar */}
+      <div className="fixed top-0 w-full z-[60] bg-[#c23a22] text-[#fffff0] text-[10px] md:text-xs font-mono uppercase tracking-[0.2em] py-2 overflow-hidden whitespace-nowrap border-b border-[#fffff0]/10">
+        <div className="inline-block animate-[marquee_20s_linear_infinite]">
+          <span className="mx-4">ARCHIVE SALE: BUY 2 POSTERS GET 1 FREE</span>
+          <span className="mx-4">✦</span>
+          <span className="mx-4">FREE SHIPPING ON ALL ORDERS</span>
+          <span className="mx-4">✦</span>
+          <span className="mx-4">ARCHIVE SALE: BUY 2 POSTERS GET 1 FREE</span>
+          <span className="mx-4">✦</span>
+          <span className="mx-4">FREE SHIPPING ON ALL ORDERS</span>
+          <span className="mx-4">✦</span>
+          <span className="mx-4">ARCHIVE SALE: BUY 2 POSTERS GET 1 FREE</span>
+          <span className="mx-4">✦</span>
+          <span className="mx-4">FREE SHIPPING ON ALL ORDERS</span>
+          <span className="mx-4">✦</span>
+          <span className="mx-4">ARCHIVE SALE: BUY 2 POSTERS GET 1 FREE</span>
+          <span className="mx-4">✦</span>
+          <span className="mx-4">FREE SHIPPING ON ALL ORDERS</span>
+          <span className="mx-4">✦</span>
+        </div>
+      </div>
+
+      <nav className="fixed top-8 w-full z-50 mix-blend-difference text-[#fffff0] px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-6">
           <button onClick={() => setIsMenuOpen(true)} className="hover:text-[#b5a642] transition-colors">
             <Menu size={24} strokeWidth={1.5} />

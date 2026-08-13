@@ -25,7 +25,7 @@ export default async function Home() {
         <AiHeroBackground />
 
         <div className="z-10 text-center w-full max-w-6xl mx-auto mt-12 md:mt-0 mb-8">
-          <HandWrittenTitle title="The Culture Archive" subtitle="We preserve cultural artifacts. Past. Present. Global." />
+          <HandWrittenTitle title="The Culture Archive" subtitle="MUSEUM GRADE ARCHIVES. HYPE CULTURE DECOR." />
         </div>
 
         {/* Stacked Hero Carousel (Top 3 Products) */}
@@ -56,23 +56,24 @@ export default async function Home() {
       {/* Brand Manifesto */}
       <section className="py-32 px-6 border-t border-[#f4f1ea]/5 relative">
         <div className="max-w-4xl mx-auto text-center space-y-12">
-          <h2 className="text-sm uppercase tracking-[0.3em] text-[#c23a22] font-semibold">Manifesto</h2>
-          <p className="font-[family-name:var(--font-space-grotesk)] text-3xl md:text-5xl leading-snug tracking-tight text-[#fffff0]">
-            From forgotten symbols.<br/>
-            <span className="text-[#f4f1ea]/40">To modern legends.</span>
+          <h2 className="text-sm uppercase tracking-[0.3em] text-[#c23a22] font-semibold">The Manifesto</h2>
+          <p className="font-[family-name:var(--font-space-grotesk)] text-4xl md:text-6xl font-bold leading-none tracking-tighter text-[#fffff0] uppercase">
+            ARCHIVE.<br/>
+            COLLECT.<br/>
+            <span className="text-[#c23a22]">OBSESS.</span>
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left mt-16 pt-16 border-t border-[#f4f1ea]/10">
             <div>
-              <h3 className="text-xl font-[family-name:var(--font-space-grotesk)] uppercase mb-4 text-[#b5a642]">01 / Motorsport & Comics</h3>
-              <p className="text-[#f4f1ea]/60 text-sm leading-relaxed">From motorsport liveries to comic books. The visual language that shaped a generation, preserved in the archive.</p>
+              <h3 className="text-2xl font-[family-name:var(--font-space-grotesk)] font-bold uppercase mb-4 text-[#b5a642]">01 / Motorsport & Comics</h3>
+              <p className="text-[#f4f1ea]/60 text-sm leading-relaxed uppercase tracking-widest font-mono">From motorsport liveries to comic books. The visual language that shaped a generation, preserved in the archive.</p>
             </div>
             <div>
-              <h3 className="text-xl font-[family-name:var(--font-space-grotesk)] uppercase mb-4 text-[#b5a642]">02 / Games & Cinema</h3>
-              <p className="text-[#f4f1ea]/60 text-sm leading-relaxed">From playing cards to cinema posters. We locate original artifacts, document their history, and reinterpret them.</p>
+              <h3 className="text-2xl font-[family-name:var(--font-space-grotesk)] font-bold uppercase mb-4 text-[#b5a642]">02 / Games & Cinema</h3>
+              <p className="text-[#f4f1ea]/60 text-sm leading-relaxed uppercase tracking-widest font-mono">From playing cards to cinema posters. We locate original artifacts, document their history, and reinterpret them.</p>
             </div>
             <div>
-              <h3 className="text-xl font-[family-name:var(--font-space-grotesk)] uppercase mb-4 text-[#b5a642]">03 / The Objects</h3>
-              <p className="text-[#f4f1ea]/60 text-sm leading-relaxed">Origins Originals transforms these cultural artifacts into premium, collectible design objects for modern spaces.</p>
+              <h3 className="text-2xl font-[family-name:var(--font-space-grotesk)] font-bold uppercase mb-4 text-[#b5a642]">03 / The Objects</h3>
+              <p className="text-[#f4f1ea]/60 text-sm leading-relaxed uppercase tracking-widest font-mono">Origins Originals transforms these cultural artifacts into premium, collectible design objects for modern spaces.</p>
             </div>
           </div>
           <div className="pt-8 flex justify-center">

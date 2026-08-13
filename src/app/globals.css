@@ -15,6 +15,7 @@
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   
   --animate-float: float 8s ease-in-out infinite;
+  --animate-marquee: marquee 20s linear infinite;
 }
 
 @layer base {
@@ -36,6 +37,10 @@
     100% {
       transform: translateY(0) translateX(0);
     }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
   }
 }
 
